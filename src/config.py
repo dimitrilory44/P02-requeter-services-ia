@@ -1,3 +1,5 @@
+modele = 'sayeed99/segformer_b3_clothes'
+
 image_dir = "/data/images"  # Exemple : si vous êtes sur Colab et avez uploadé un dossier
 max_images = 3  # Commençons avec peu d'images
 

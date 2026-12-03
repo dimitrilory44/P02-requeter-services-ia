@@ -1,8 +1,12 @@
+from src.model import *
 from src.images import image_paths
-from src.model import segment_images_batch
 from src.visualisation import display_segmented_images_batch
 
 def main():
+    # Tester le modèle pour la segmentation d'image
+    print(f"\nChargement du modèle en local...")
+    processor, model = charger_modele()
+    print("Chargement du modèle terminé.")
     # Appeler la fonction pour segmenter les images listées dans image_paths
     if image_paths:
         print(f"\nTraitement de {len(image_paths)} image(s) en batch...")

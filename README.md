@@ -68,7 +68,6 @@ uv run python -m src.main
 ## Structure
  
 ```
-_resources/   exercices des cours de l'activité 1
 data/
   images/     photos à segmenter (non versionnées)
   masques/    masques annotés de référence (non versionnés)
