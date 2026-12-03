@@ -1,0 +1,43 @@
+# Environnements Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets : ne JAMAIS commiter
+.env
+.env.*
+!.env.example
+
+# Données et modèles (trop lourds pour Git)
+data/*
+!data/.gitkeep
+livrables/*
+!livrables/.gitkeep
+*.csv
+*.parquet
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.safetensors
+*.onnx
+models/
+checkpoints/
+
+# Suivi d'expériences
+mlruns/
+wandb/
+
+# Bases vectorielles locales
+chroma_db/
+*.faiss
+
+# Système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
