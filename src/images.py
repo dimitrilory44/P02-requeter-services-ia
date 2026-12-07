@@ -1,8 +1,17 @@
 from PIL import Image
 
-# Lister les chemins des images à traiter
-# Assurez-vous d'avoir des images dans le dossier 'image_dir'!
-image_paths = [] # A vous de jouer !
+def ouvrir_image(chemin):
+    """Ouvre une image et la convertit en RGB (3 canaux), comme l'attend le modèle."""
+    return Image.open(chemin).convert("RGB")
+
+def tri_numero(chemin):
+    return int(chemin.stem.split("_")[1])
+
+def lister_images(dossier, max_images):
+    chemins = dossier.glob("*.png")
+    chemins_tries = sorted(chemins, key=tri_numero)
+
+    return chemins_tries[:max_images]
 
 def get_image_dimensions(img_path):
     """

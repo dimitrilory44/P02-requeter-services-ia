@@ -1,7 +1,15 @@
-modele = 'sayeed99/segformer_b3_clothes'
+import os
+import pathlib
+from dotenv import load_dotenv
 
-image_dir = "/data/images"  # Exemple : si vous êtes sur Colab et avez uploadé un dossier
-max_images = 3  # Commençons avec peu d'images
+# Paramètres globaux
+MODELE = "sayeed99/segformer_b3_clothes"
+RACINE_PROJET = pathlib.Path(__file__).resolve().parent.parent
+DATA_DIR = RACINE_PROJET / "data"
+IMAGE_DIR = DATA_DIR / "images"
+MASK_DIR = DATA_DIR / "masques"
+
+MAX_IMAGES = 3
 
 CLASS_MAPPING = {
     "Background": 0,
@@ -23,3 +31,10 @@ CLASS_MAPPING = {
     "Bag": 16,
     "Scarf": 17
 }
+
+def verifier_jeton():
+    load_dotenv()  # cherche le fichier .env dans le dossier courant et ses parents
+    token = os.getenv("HF_TOKEN")
+    if not token:
+        raise RuntimeError("Le jeton HF_TOKEN doit être généré et placé dans le .env pour utiliser Hugging Face")
+    return None
