@@ -1,4 +1,6 @@
 from src.config import MODELE
+from src.images import ouvrir_image
+from tqdm.auto import tqdm
 from transformers import AutoModelForSemanticSegmentation, SegformerImageProcessorPil
 import torch.nn as nn
 
@@ -27,20 +29,29 @@ def segmenter_image(image, processor, model):
     # 5. convertir en tableau NumPy et le renvoyer
     return pred_seg.detach().numpy()
 
-def segment_images_batch(list_of_image_paths):
+def segment_images_batch(list_of_image_paths, processor, model):
     """
-    Segmente une liste d'images en utilisant l'API Hugging Face.
+    Segmente une liste d'images en utilisant le processor et le modèle.
 
     Args:
         list_of_image_paths (list): Liste des chemins vers les images.
+        processor (SegformerImageProcessorPil): prépare les images pour le modèle
+        model (SegformerForSemanticSegmentation): modèle de segmentation qui produit les logits
 
     Returns:
         list: Liste des masques de segmentation (tableaux NumPy).
               Contient None si une image n'a pas pu être traitée.
     """
+
+    # On ajoute volontairement un chemin qui n'existe pas (tester le None)
+    # test_paths = image_paths + [IMAGE_DIR / "image_inexistante.png"]
     batch_segmentations = []
-
-    # N'oubliez pas de mettre une pause entre chaque appel API !
-
+    for image_path in tqdm(list_of_image_paths):
+        try:
+            image = ouvrir_image(image_path)
+            batch_segmentations.append(segmenter_image(image, processor, model))
+        except Exception as e:
+            print(f"Une erreur est survenue sur {image_path.name} : {e}")
+            batch_segmentations.append(None)
 
     return batch_segmentations

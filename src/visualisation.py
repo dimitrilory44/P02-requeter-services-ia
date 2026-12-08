@@ -27,3 +27,4 @@ def display_segmented_images_batch(original_image_paths, segmentation_masks):
     """
     # Matplotlib, ça vous parle ?
     # Alors... au travail ! 😉
+    
