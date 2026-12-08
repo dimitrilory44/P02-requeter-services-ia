@@ -12,25 +12,27 @@ MASK_DIR = DATA_DIR / "masques"
 MAX_IMAGES = 3
 
 CLASS_MAPPING = {
-    "Background": 0,
-    "Hat": 1,
-    "Hair": 2,
-    "Sunglasses": 3,
-    "Upper-clothes": 4,
-    "Skirt": 5,
-    "Pants": 6,
-    "Dress": 7,
-    "Belt": 8,
-    "Left-shoe": 9,
-    "Right-shoe": 10,
-    "Face": 11,
-    "Left-leg": 12,
-    "Right-leg": 13,
-    "Left-arm": 14,
-    "Right-arm": 15,
-    "Bag": 16,
-    "Scarf": 17
+    "Background": 0, # Arrière-plan
+    "Hat": 1, # Chapeau
+    "Hair": 2, # Cheveux
+    "Sunglasses": 3, # Lunettes de soleil
+    "Upper-clothes": 4, # Haut
+    "Skirt": 5, # Jupe
+    "Pants": 6, # Pantalon
+    "Dress": 7, # Robe
+    "Belt": 8, # Ceinture
+    "Left-shoe": 9, # Chaussure gauche
+    "Right-shoe": 10, # Chaussure droite
+    "Face": 11, # Visage
+    "Left-leg": 12, # Jambe gauche
+    "Right-leg": 13, # Jambe droite
+    "Left-arm": 14, # Bras gauche
+    "Right-arm": 15, # Bras droit
+    "Bag": 16, # Sac
+    "Scarf": 17 # Écharpe
 }
+
+LEGEND_CLASS_MAPPING = {numero: nom for nom, numero in CLASS_MAPPING.items()}
 
 def verifier_jeton():
     load_dotenv()  # cherche le fichier .env dans le dossier courant et ses parents
