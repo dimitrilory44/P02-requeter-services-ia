@@ -32,6 +32,50 @@ CLASS_MAPPING = {
     "Scarf": 17 # Écharpe
 }
 
+# IoU par classe annoncées sur la fiche du modèle (page Hugging Face)
+# https://huggingface.co/sayeed99/segformer_b3_clothes
+IOU_REFERENCE = {
+    0: 0.99,   # Background
+    1: 0.68,   # Hat
+    2: 0.82,   # Hair
+    3: 0.63,   # Sunglasses
+    4: 0.78,   # Upper-clothes
+    5: 0.65,   # Skirt
+    6: 0.84,   # Pants
+    7: 0.55,   # Dress
+    8: 0.30,   # Belt
+    9: 0.58,   # Left-shoe
+    10: 0.60,  # Right-shoe
+    11: 0.85,  # Face
+    12: 0.82,  # Left-leg
+    13: 0.81,  # Right-leg
+    14: 0.74,  # Left-arm
+    15: 0.73,  # Right-arm
+    16: 0.84,  # Bag
+    17: 0.29,  # Scarf
+}
+
+CATEGORIES = {
+    0: "Fond",
+    1: "Vêtements & accessoires",   # Hat
+    2: "Corps",      # Hair
+    3: "Vêtements & accessoires", # Lunettes de soleil
+    4: "Vêtements et accessoires", # Haut
+    5: "Vêtements et accessoires", # Jupe
+    6: "Vêtements et accessoires", # Pantalon
+    7: "Vêtements et accessoires", # Robe
+    8: "Vêtements et accessoires", # Ceinture
+    9: "Vêtements et accessoires", # Chaussure gauche
+    10: "Vêtements et accessoires", # Chaussure droite
+    11: "Corps", # Visage
+    12: "Corps", # Jambe gauche
+    13: "Corps", # Jambe droite
+    14: "Corps", # Bras gauche
+    15: "Corps", # Bras droit
+    16: "Vêtements et accessoires", # Sac
+    17: "Vêtements et accessoires" # Écharpe
+}
+
 LEGEND_CLASS_MAPPING = {numero: nom for nom, numero in CLASS_MAPPING.items()}
 
 def verifier_jeton():
