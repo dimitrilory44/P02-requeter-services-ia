@@ -102,5 +102,22 @@ tests/        tests
  
 ## Ce que j'ai appris
  
-> À compléter : les compétences travaillées, les difficultés rencontrées et comment je les ai résolues.
+**Python et son écosystème data**
+- Structurer un projet Python avec `uv` (dépendances, environnement, installation éditable du dossier `src/`).
+- Manipuler des images et des tableaux avec Pillow et NumPy (`shape`, `unique`, opérations pixel par pixel).
+- Produire des visualisations lisibles avec Matplotlib et des tableaux mis en forme avec pandas.
+- Rédiger un notebook Jupyter qui mêle code, explications et résultats, lisible par un public non technique.
+
+**Utiliser un modèle pré-entraîné**
+- Charger un modèle de segmentation d'images depuis Hugging Face avec `transformers` et l'exécuter en local.
+- Comprendre ce que produit le modèle : des scores par classe et par pixel (logits), à remettre à la taille de l'image puis à convertir en masque.
+- Gérer un jeton d'API sans jamais l'écrire dans le code (`.env`).
+
+**Évaluer un modèle**
+- Mesurer la qualité d'une segmentation avec l'IoU et comparer les résultats à une référence publiée.
+- Interpréter les chiffres avec prudence : un mauvais score peut venir du modèle (confusion gauche/droite), de la petite taille des zones, ou d'une annotation imparfaite, et une moyenne calculée sur peu d'images reste fragile.
+
+**Difficultés rencontrées**
+- L'API d'inférence de Hugging Face est devenue payante : j'ai adapté le projet pour exécuter le modèle en local, tout en gardant les objectifs de l'énoncé.
+- Le temps de calcul sur CPU : j'ai d'abord travaillé sur 3 images, puis étendu l'évaluation aux 50 une fois le code validé.
  
