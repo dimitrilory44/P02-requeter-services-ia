@@ -9,7 +9,7 @@ DATA_DIR = RACINE_PROJET / "data"
 IMAGE_DIR = DATA_DIR / "images"
 MASK_DIR = DATA_DIR / "masques"
 
-MAX_IMAGES = 3
+MAX_IMAGES = 50
 
 CLASS_MAPPING = {
     "Background": 0, # Arrière-plan
@@ -60,25 +60,31 @@ CATEGORIES = {
     1: "Vêtements & accessoires",   # Hat
     2: "Corps",      # Hair
     3: "Vêtements & accessoires", # Lunettes de soleil
-    4: "Vêtements et accessoires", # Haut
-    5: "Vêtements et accessoires", # Jupe
-    6: "Vêtements et accessoires", # Pantalon
-    7: "Vêtements et accessoires", # Robe
-    8: "Vêtements et accessoires", # Ceinture
-    9: "Vêtements et accessoires", # Chaussure gauche
-    10: "Vêtements et accessoires", # Chaussure droite
+    4: "Vêtements & accessoires", # Haut
+    5: "Vêtements & accessoires", # Jupe
+    6: "Vêtements & accessoires", # Pantalon
+    7: "Vêtements & accessoires", # Robe
+    8: "Vêtements & accessoires", # Ceinture
+    9: "Vêtements & accessoires", # Chaussure gauche
+    10: "Vêtements & accessoires", # Chaussure droite
     11: "Corps", # Visage
     12: "Corps", # Jambe gauche
     13: "Corps", # Jambe droite
     14: "Corps", # Bras gauche
     15: "Corps", # Bras droit
-    16: "Vêtements et accessoires", # Sac
-    17: "Vêtements et accessoires" # Écharpe
+    16: "Vêtements & accessoires", # Sac
+    17: "Vêtements & accessoires" # Écharpe
 }
 
 LEGEND_CLASS_MAPPING = {numero: nom for nom, numero in CLASS_MAPPING.items()}
 
 def verifier_jeton():
+    """
+    Vérifie que le jeton Hugging Face est présent dans le fichier .env, sans jamais l'afficher.
+
+    Raises:
+        RuntimeError: Si HF_TOKEN est absent ou vide.
+    """
     load_dotenv()  # cherche le fichier .env dans le dossier courant et ses parents
     token = os.getenv("HF_TOKEN")
     if not token:

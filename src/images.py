@@ -7,6 +7,7 @@ def ouvrir_image(chemin):
     return Image.open(chemin).convert("RGB")
 
 def ouvrir_masque(chemin):
+    """Ouvre un masque annoté et le renvoie en tableau NumPy (un numéro de classe 0–17 par pixel)."""
     return np.array(Image.open(chemin))
 
 def ouvrir_masques(chemins_images):
@@ -17,6 +18,7 @@ def ouvrir_masques(chemins_images):
     return masques_vrais
 
 def tri_numero(chemin):
+    """Extrait le numéro du nom de fichier (image_12.png → 12), pour trier et associer image et masque."""
     return int(chemin.stem.split("_")[1])
 
 def chemin_masque(chemin):
@@ -24,6 +26,16 @@ def chemin_masque(chemin):
     return MASK_DIR / f"mask_{tri_numero(chemin)}.png"
 
 def lister_images(dossier, max_images):
+    """
+    Liste les images PNG d'un dossier, triées par numéro (image_2 avant image_10).
+
+    Args:
+        dossier (Path): Dossier contenant les images.
+        max_images (int): Nombre maximal d'images à renvoyer.
+
+    Returns:
+        list: Les chemins des images, limités à max_images.
+    """
     chemins = dossier.glob("*.png")
     chemins_tries = sorted(chemins, key=tri_numero)
 
@@ -31,13 +43,13 @@ def lister_images(dossier, max_images):
 
 def get_image_dimensions(img_path):
     """
-    Get the dimensions of an image.
+    Renvoie les dimensions d'une image.
 
     Args:
-        img_path (str): Path to the image.
+        img_path (Path): Chemin de l'image.
 
     Returns:
-        tuple: (width, height) of the image.
+        tuple: (largeur, hauteur) de l'image, en pixels.
     """
     original_image = Image.open(img_path)
     return original_image.size

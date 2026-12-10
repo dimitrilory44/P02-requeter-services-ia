@@ -42,9 +42,6 @@ def segment_images_batch(list_of_image_paths, processor, model):
         list: Liste des masques de segmentation (tableaux NumPy).
               Contient None si une image n'a pas pu être traitée.
     """
-
-    # On ajoute volontairement un chemin qui n'existe pas (tester le None)
-    # test_paths = image_paths + [IMAGE_DIR / "image_inexistante.png"]
     batch_segmentations = []
     for image_path in tqdm(list_of_image_paths):
         try:

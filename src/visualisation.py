@@ -6,6 +6,13 @@ import numpy as np
 import pandas as pd
 
 def display_segmented_image(original_image_path, segmentation_mask):
+    """
+    Affiche une image et son masque prédit côte à côte, avec la légende des classes présentes.
+
+    Args:
+        original_image_path (PIL.Image): Image d'origine, déjà ouverte.
+        segmentation_mask (np.ndarray): Masque prédit par le modèle.
+    """
     elements_legende = []
     fig, axes = plt.subplots(1, 2, figsize=(10, 6))
     axes[0].imshow(original_image_path)
@@ -50,6 +57,15 @@ def display_segmented_images_batch(original_image_paths, segmentation_masks):
     plt.show()
 
 def display_evaluation_iou(original_image_path, masque_predit, masque_vrai, ious):
+    """
+    Affiche une image, son masque prédit et son masque annoté, avec l'IoU de chaque classe en légende.
+
+    Args:
+        original_image_path (PIL.Image): Image d'origine, déjà ouverte.
+        masque_predit (np.ndarray): Masque prédit par le modèle.
+        masque_vrai (np.ndarray): Masque annoté (la référence).
+        ious (dict): {numéro de classe: IoU}, résultat de iou_par_classe.
+    """
     elements_legende = []
     fig, axes = plt.subplots(1, 3, figsize=(10, 6))
     axes[0].imshow(original_image_path)
@@ -67,6 +83,15 @@ def display_evaluation_iou(original_image_path, masque_predit, masque_vrai, ious
     plt.show()
 
 def display_evaluation_lot_iou(original_image_paths, masks_predit, lot_ious):
+    """
+    Affiche une grille : pour chaque image, la photo, le masque prédit et le masque annoté,
+    avec l'IoU de chaque classe en légende. Une image en échec affiche « Segmentation impossible ».
+
+    Args:
+        original_image_paths (list): Chemins des images d'origine.
+        masks_predit (list): Masques prédits (None si la segmentation a échoué).
+        lot_ious (list): IoU par image, résultat de evaluer_lot.
+    """
     nb_images = len(original_image_paths)
     fig, axes = plt.subplots(nb_images, 3, figsize=(10, 5 * nb_images), squeeze=False)
     for index, (image_path, mask, ious) in enumerate(zip(original_image_paths, masks_predit, lot_ious)):
@@ -91,6 +116,7 @@ def display_evaluation_lot_iou(original_image_paths, masks_predit, lot_ious):
                 Patch(color=couleur, label=f"{LEGEND_CLASS_MAPPING[classe]} : {iou:.2f}")
             )
         axes[index, 2].legend(handles=elements_legende, title="IoU par classe", bbox_to_anchor=(1.05, 1), loc="upper left")
+    plt.savefig("../docs/evaluation_iou.png", bbox_inches="tight")
     plt.show()
 
 def tableau_moyennes(moyennes):
@@ -98,8 +124,8 @@ def tableau_moyennes(moyennes):
     tableau = pd.DataFrame({
         "Catégorie": [CATEGORIES[numero] for numero in moyennes],
         "Classe" : [LEGEND_CLASS_MAPPING[numero] for numero in moyennes],
-        "IoU calculé" : list(moyennes.values()),
+        "IoU calculée" : list(moyennes.values()),
         "IoU reference" : [IOU_REFERENCE[numero] for numero in moyennes],
     })
-    tableau["Ecart"] = tableau["IoU calculé"] - tableau["IoU reference"]
+    tableau["Ecart"] = tableau["IoU calculée"] - tableau["IoU reference"]
     return tableau.sort_values(["Catégorie", "Classe"])

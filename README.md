@@ -12,15 +12,38 @@ L'énoncé prévoyait d'appeler le modèle via l'API d'inférence de Hugging Fac
  
 ## Approche
  
-> À compléter : les étapes principales, les choix techniques et pourquoi.
+1. **Exécution en local** : l'API d'inférence de Hugging Face étant devenue payante, le modèle est téléchargé une seule fois depuis le Hub (jeton lu dans `.env`, jamais écrit dans le code), puis exécuté sur le CPU avec `transformers` et `torch`.
+2. **Segmentation** : le `processor` redimensionne chaque image en 512 × 512, le modèle produit un score (logit) par classe et par pixel sur une grille réduite, ces scores sont remis à la taille de l'image d'origine (`interpolate`), puis on garde la classe la plus probable pour chaque pixel (`argmax`). On obtient un masque : un numéro de classe (0 à 17) par pixel.
+3. **Traitement en lot** : les 50 images sont segmentées une par une, avec une barre de progression. Une image en erreur est remplacée par `None` et ne bloque pas le reste du lot.
+4. **Évaluation** : chaque masque prédit est comparé au masque annoté correspondant avec l'**IoU** (intersection ÷ union) par classe, puis la moyenne de chaque classe est comparée aux IoU annoncées sur la fiche du modèle. L'IoU a été retenue car c'est la métrique publiée par l'auteur, ce qui permet une comparaison directe.
+
+**Organisation du code** : la logique est rangée dans `src/` (un module par responsabilité : configuration, images, modèle, évaluation, visualisation) et partagée par le notebook et par `main.py`, qui reprend le même traitement en ligne de commande.
  
 ## Résultats
  
-> À compléter : captures des masques obtenus, comparaison avec les masques annotés, observations.
+![Comparaison masques prédits / masques annotés](docs/evaluation_iou.png)
+
+Sur les 50 images de test :
+
+| Classe | IoU obtenue | IoU de référence |
+|---|---|---|
+| `Upper-clothes` | 0,88 | 0,78 |
+| `Pants` | 0,86 | 0,84 |
+| `Skirt` | 0,92 | 0,65 |
+| `Dress` | 0,78 | 0,55 |
+| `Right-leg` | 0,20 | 0,81 |
+| `Right-shoe` | 0,19 | 0,60 |
+
+- **Les grandes pièces d'une tenue** (haut, pantalon, jupe, robe) sont bien segmentées, au niveau ou au-dessus de la référence.
+- **Les classes gauche/droite** (bras, jambes, chaussures) sont les plus éloignées de la référence : le modèle trouve bien la zone mais confond régulièrement les deux côtés.
+- **Les petites zones** (chaussures, accessoires) sont moins précises, car elles couvrent peu de cases de la grille réduite du modèle.
+- **Limites** : quelques masques annotés contiennent des erreurs, et certaines classes (`Scarf`, `Belt`) sont trop rares dans le lot pour une moyenne fiable.
+
+Le détail de l'analyse se trouve dans la partie 8 du notebook.
  
 ## Stack technique
  
-Python 3.12 · uv · Jupyter · Hugging Face (`transformers`, `huggingface_hub`) · PyTorch (CPU) · Pillow · NumPy · Matplotlib
+Python 3.12 · uv · Jupyter · Hugging Face (`transformers`) · PyTorch (CPU) · Pillow · NumPy · Matplotlib
  
 ## Lancer le projet
  
@@ -59,7 +82,7 @@ uv run jupyter lab
 Puis ouvrir `notebooks/segmentation_vetements.ipynb` et exécuter les cellules dans l'ordre.
 Au premier lancement, le modèle est téléchargé (quelques centaines de Mo) dans le cache Hugging Face ; les lancements suivants le réutilisent.
  
-Traitement en lot en ligne de commande *(en cours de développement)* :
+Traitement en lot en ligne de commande :
  
 ```powershell
 uv run python -m src.main
