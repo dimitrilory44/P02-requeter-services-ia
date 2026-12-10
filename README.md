@@ -16,6 +16,8 @@ L'énoncé prévoyait d'appeler le modèle via l'API d'inférence de Hugging Fac
 2. **Segmentation** : le `processor` redimensionne chaque image en 512 × 512, le modèle produit un score (logit) par classe et par pixel sur une grille réduite, ces scores sont remis à la taille de l'image d'origine (`interpolate`), puis on garde la classe la plus probable pour chaque pixel (`argmax`). On obtient un masque : un numéro de classe (0 à 17) par pixel.
 3. **Traitement en lot** : les 50 images sont segmentées une par une, avec une barre de progression. Une image en erreur est remplacée par `None` et ne bloque pas le reste du lot.
 4. **Évaluation** : chaque masque prédit est comparé au masque annoté correspondant avec l'**IoU** (intersection ÷ union) par classe, puis la moyenne de chaque classe est comparée aux IoU annoncées sur la fiche du modèle. L'IoU a été retenue car c'est la métrique publiée par l'auteur, ce qui permet une comparaison directe.
+5. **Méthode de validation** : en vue d'une mise en production, la méthode proposée combine une métrique (l'IoU), trois jeux de données séparés (entraînement, validation, test) et un seuil de décision. Le modèle étant déjà entraîné, nos 50 images annotées jouent le rôle de jeu de test.
+6. **Estimation du coût** : le coût de traitement de 500 000 images sur 30 jours est estimé à partir du temps par image mesuré sur CPU et des tarifs horaires des Inference Endpoints de Hugging Face.
 
 **Organisation du code** : la logique est rangée dans `src/` (un module par responsabilité : configuration, images, modèle, évaluation, visualisation) et partagée par le notebook et par `main.py`, qui reprend le même traitement en ligne de commande.
  
@@ -38,12 +40,13 @@ Sur les 50 images de test :
 - **Les classes gauche/droite** (bras, jambes, chaussures) sont les plus éloignées de la référence : le modèle trouve bien la zone mais confond régulièrement les deux côtés.
 - **Les petites zones** (chaussures, accessoires) sont moins précises, car elles couvrent peu de cases de la grille réduite du modèle.
 - **Limites** : quelques masques annotés contiennent des erreurs, et certaines classes (`Scarf`, `Belt`) sont trop rares dans le lot pour une moyenne fiable.
+- **Coût estimé** : environ 220 heures de calcul par mois sur CPU (1,6 s par image en moyenne). Sur un serveur GPU dédié Hugging Face utilisé par lots, le coût est estimé entre 10 et 20 $ par mois, contre environ 360 $ pour un serveur allumé en permanence.
 
-Le détail de l'analyse se trouve dans la partie 8 du notebook.
+Le détail de l'analyse se trouve dans les parties 8 (évaluation) et 9 (coût) du notebook.
  
 ## Stack technique
  
-Python 3.12 · uv · Jupyter · Hugging Face (`transformers`) · PyTorch (CPU) · Pillow · NumPy · Matplotlib
+Python 3.12 · uv · Jupyter · Hugging Face (`transformers`, `huggingface_hub`) · PyTorch (CPU) · Pillow · NumPy · pandas · Matplotlib
  
 ## Lancer le projet
  
@@ -91,13 +94,13 @@ uv run python -m src.main
 ## Structure
  
 ```
+docs/         captures utilisées dans le README
 data/
   images/     photos à segmenter (non versionnées)
   masques/    masques annotés de référence (non versionnés)
 livrables/    documents pour la session de bilan (non versionnés)
 notebooks/    analyse pas à pas
 src/          code réutilisable (config, images, modèle, visualisation, script)
-tests/        tests
 ```
  
 ## Ce que j'ai appris
