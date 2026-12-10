@@ -129,3 +129,39 @@ def tableau_moyennes(moyennes):
     })
     tableau["Ecart"] = tableau["IoU calculée"] - tableau["IoU reference"]
     return tableau.sort_values(["Catégorie", "Classe"])
+
+def display_galerie(original_image_paths, segmentation_masks, nb_colonnes=5):
+    """
+    Affiche une galerie compacte : une vignette par image, avec le masque prédit
+    superposé en transparence, et une légende commune à toute la figure.
+
+    Args:
+        original_image_paths (list): Chemins des images d'origine.
+        segmentation_masks (list): Masques prédits (None si la segmentation a échoué).
+        nb_colonnes (int): Nombre de vignettes par ligne.
+    """
+    nb_images = len(original_image_paths)
+    nb_lignes = -(-nb_images // nb_colonnes)  # division arrondie au-dessus
+    hauteur = 3 * nb_lignes + 0.9  # 0,9 pouce réservé en haut pour la légende
+    fig, axes = plt.subplots(nb_lignes, nb_colonnes, figsize=(2 * nb_colonnes, hauteur), squeeze=False)
+    classes_presentes = set()
+    for index, ax in enumerate(axes.flat):
+        ax.axis("off")
+        if index >= nb_images:
+            continue  # cases vides en fin de grille
+        image_path = original_image_paths[index]
+        mask = segmentation_masks[index]
+        ax.set_title(image_path.name, fontsize=8)
+        if mask is None:
+            ax.text(0.5, 0.5, "Segmentation\nimpossible", ha="center", va="center", fontsize=8, transform=ax.transAxes)
+            continue
+        ax.imshow(ouvrir_image(image_path))
+        # le fond (classe 0) reste transparent pour laisser voir la photo
+        ax.imshow(np.ma.masked_equal(mask, 0), cmap="tab20", vmin=0, vmax=17, alpha=0.6, interpolation="nearest")
+        classes_presentes.update(int(c) for c in np.unique(mask) if c != 0)
+    cmap = plt.get_cmap("tab20")
+    elements_legende = [Patch(color=cmap(c / 17), label=LEGEND_CLASS_MAPPING[c]) for c in sorted(classes_presentes)]
+    haut_grille = 1 - 0.9 / hauteur
+    fig.tight_layout(rect=(0, 0, 1, haut_grille))
+    fig.legend(handles=elements_legende, loc="lower center", ncol=6, fontsize=8, bbox_to_anchor=(0.5, haut_grille))
+    plt.show()
