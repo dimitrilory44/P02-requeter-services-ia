@@ -1,6 +1,6 @@
 # Requêtez des services IA
  
-> Segmenter automatiquement les vêtements d'une photo avec un modèle pré-entraîné de Hugging Face, exécuté en local.
+> Segmenter automatiquement les vêtements d'une photo avec un modèle pré-entraîné de Hugging Face, exécuté en local. Il s'agit d'un modèle de deep learning, entraîné de manière supervisée par ses auteurs sur des images dont chaque pixel est étiqueté.
  
 ## Contexte
  
