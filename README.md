@@ -40,7 +40,7 @@ Sur les 50 images de test :
 - **Les classes gauche/droite** (bras, jambes, chaussures) sont les plus éloignées de la référence : le modèle trouve bien la zone mais confond régulièrement les deux côtés.
 - **Les petites zones** (chaussures, accessoires) sont moins précises, car elles couvrent peu de cases de la grille réduite du modèle.
 - **Limites** : quelques masques annotés contiennent des erreurs, et certaines classes (`Scarf`, `Belt`) sont trop rares dans le lot pour une moyenne fiable.
-- **Coût estimé** : environ 220 heures de calcul par mois sur CPU (1,6 s par image en moyenne). Sur un serveur GPU dédié Hugging Face utilisé par lots, le coût est estimé entre 10 et 20 $ par mois, contre environ 360 $ pour un serveur allumé en permanence.
+- **Coût estimé** : environ 130 heures de calcul par mois sur CPU (0,94 s par image en moyenne). Sur un serveur GPU dédié Hugging Face utilisé par lots, le coût est estimé entre 10 et 20 $ par mois, contre environ 360 $ pour un serveur allumé en permanence.
 
 Le détail de l'analyse se trouve dans les parties 8 (évaluation) et 9 (coût) du notebook.
  
